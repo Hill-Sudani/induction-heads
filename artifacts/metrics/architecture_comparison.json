@@ -1,0 +1,22 @@
+{
+  "rows": [
+    {
+      "model": "1 layer",
+      "checkpoint": "artifacts\\checkpoints\\one_layer.pt",
+      "loss": 1.7964499182999134,
+      "accuracy": 0.2562255859375,
+      "max_induction_score": 0.21611817181110382,
+      "max_layer0_previous_token_score": 0.09419447183609009
+    },
+    {
+      "model": "2 layers",
+      "checkpoint": "artifacts\\checkpoints\\two_layer.pt",
+      "loss": 0.0011558662581592216,
+      "accuracy": 0.999755859375,
+      "max_induction_score": 0.9456716179847717,
+      "max_layer0_previous_token_score": 0.988038182258606
+    }
+  ],
+  "plot": "artifacts\\plots\\architecture_comparison.png",
+  "structural_test": "The models share task, width, head count, optimizer, and training schedule; only the number of attention layers differs."
+}

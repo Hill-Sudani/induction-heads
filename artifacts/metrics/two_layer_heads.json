@@ -1,0 +1,246 @@
+{
+  "checkpoint": "artifacts\\checkpoints\\two_layer.pt",
+  "evaluation": {
+    "split": "train",
+    "loss": 0.0014142619438644033,
+    "accuracy": 0.9996337890625,
+    "n_examples": 8192,
+    "induction_scores": [
+      [
+        0.03949816897511482,
+        0.0015109324594959617,
+        0.04685910791158676,
+        0.0013762773014605045
+      ],
+      [
+        0.9464328289031982,
+        0.931956946849823,
+        0.8724976181983948,
+        0.9136356115341187
+      ]
+    ],
+    "previous_token_scores": [
+      [
+        0.18389476835727692,
+        0.9881529211997986,
+        0.030636334791779518,
+        0.04794984683394432
+      ],
+      [
+        0.2879490256309509,
+        0.2666946351528168,
+        0.2904278635978699,
+        0.29667967557907104
+      ]
+    ]
+  },
+  "head_identification": {
+    "induction_layer": 1,
+    "suspected_induction_heads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "control_heads": [
+      {
+        "layer": 0,
+        "head": 2
+      },
+      {
+        "layer": 0,
+        "head": 3
+      },
+      {
+        "layer": 0,
+        "head": 0
+      }
+    ],
+    "previous_token_layer": 0,
+    "previous_token_partner": 1,
+    "selection_threshold": 0.6151813387870789,
+    "max_induction_score": 0.9464328289031982,
+    "max_previous_token_score": 0.9881529211997986
+  },
+  "attention_plot": "artifacts\\plots\\two_layer_all_heads_attention.png",
+  "head_scores_plot": "artifacts\\plots\\two_layer_head_scores.png",
+  "example_tokens": [
+    0,
+    4,
+    1,
+    5,
+    16,
+    15,
+    6,
+    30,
+    12,
+    7,
+    23,
+    1,
+    5,
+    16,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "example_induction_sources": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    4,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "composition_proxies": [
+    {
+      "earlier_head": "L0H0",
+      "later_head": "L1H0",
+      "q_composition_proxy": 0.21611350774765015,
+      "k_composition_proxy": 0.22324585914611816,
+      "v_composition_proxy": 0.045273929834365845
+    },
+    {
+      "earlier_head": "L0H0",
+      "later_head": "L1H1",
+      "q_composition_proxy": 0.19714459776878357,
+      "k_composition_proxy": 0.22162261605262756,
+      "v_composition_proxy": 0.04937654733657837
+    },
+    {
+      "earlier_head": "L0H0",
+      "later_head": "L1H2",
+      "q_composition_proxy": 0.22726184129714966,
+      "k_composition_proxy": 0.24391718208789825,
+      "v_composition_proxy": 0.054471880197525024
+    },
+    {
+      "earlier_head": "L0H0",
+      "later_head": "L1H3",
+      "q_composition_proxy": 0.23772409558296204,
+      "k_composition_proxy": 0.25592678785324097,
+      "v_composition_proxy": 0.06204058602452278
+    },
+    {
+      "earlier_head": "L0H1",
+      "later_head": "L1H0",
+      "q_composition_proxy": 0.09231346100568771,
+      "k_composition_proxy": 0.37303969264030457,
+      "v_composition_proxy": 0.0502779595553875
+    },
+    {
+      "earlier_head": "L0H1",
+      "later_head": "L1H1",
+      "q_composition_proxy": 0.10001835972070694,
+      "k_composition_proxy": 0.3787219822406769,
+      "v_composition_proxy": 0.04688491299748421
+    },
+    {
+      "earlier_head": "L0H1",
+      "later_head": "L1H2",
+      "q_composition_proxy": 0.12251018732786179,
+      "k_composition_proxy": 0.35499873757362366,
+      "v_composition_proxy": 0.052735064178705215
+    },
+    {
+      "earlier_head": "L0H1",
+      "later_head": "L1H3",
+      "q_composition_proxy": 0.08982929587364197,
+      "k_composition_proxy": 0.34777671098709106,
+      "v_composition_proxy": 0.0543091706931591
+    },
+    {
+      "earlier_head": "L0H2",
+      "later_head": "L1H0",
+      "q_composition_proxy": 0.1354372501373291,
+      "k_composition_proxy": 0.17126932740211487,
+      "v_composition_proxy": 0.1749885380268097
+    },
+    {
+      "earlier_head": "L0H2",
+      "later_head": "L1H1",
+      "q_composition_proxy": 0.12183233350515366,
+      "k_composition_proxy": 0.16013839840888977,
+      "v_composition_proxy": 0.16026094555854797
+    },
+    {
+      "earlier_head": "L0H2",
+      "later_head": "L1H2",
+      "q_composition_proxy": 0.1230931356549263,
+      "k_composition_proxy": 0.17399686574935913,
+      "v_composition_proxy": 0.1514071673154831
+    },
+    {
+      "earlier_head": "L0H2",
+      "later_head": "L1H3",
+      "q_composition_proxy": 0.128876730799675,
+      "k_composition_proxy": 0.19303178787231445,
+      "v_composition_proxy": 0.18322192132472992
+    },
+    {
+      "earlier_head": "L0H3",
+      "later_head": "L1H0",
+      "q_composition_proxy": 0.2502835988998413,
+      "k_composition_proxy": 0.11109138280153275,
+      "v_composition_proxy": 0.1851777881383896
+    },
+    {
+      "earlier_head": "L0H3",
+      "later_head": "L1H1",
+      "q_composition_proxy": 0.25446829199790955,
+      "k_composition_proxy": 0.12142734974622726,
+      "v_composition_proxy": 0.1820540428161621
+    },
+    {
+      "earlier_head": "L0H3",
+      "later_head": "L1H2",
+      "q_composition_proxy": 0.21764002740383148,
+      "k_composition_proxy": 0.1295194923877716,
+      "v_composition_proxy": 0.1751869022846222
+    },
+    {
+      "earlier_head": "L0H3",
+      "later_head": "L1H3",
+      "q_composition_proxy": 0.23703861236572266,
+      "k_composition_proxy": 0.11664336919784546,
+      "v_composition_proxy": 0.15104526281356812
+    }
+  ],
+  "composition_proxy_caveat": "Normalized weight-subspace overlap is a diagnostic, not a causal effect estimate and not the corrected full metric from Elhage et al."
+}

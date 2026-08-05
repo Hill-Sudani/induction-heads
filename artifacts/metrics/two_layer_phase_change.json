@@ -1,0 +1,30 @@
+{
+  "repeated_warmup": {
+    "detected": true,
+    "criterion": "after the last measurement below 20% accuracy, reach 80% within 200 steps and show >=10 percentage-point gain in one interval",
+    "analysis_start_step": 0,
+    "analysis_end_step": 250,
+    "transition_start_step": 125,
+    "first_step_at_80pct_accuracy": 250,
+    "transition_width_steps": 125,
+    "max_accuracy_jump": 0.1941428929567337,
+    "max_accuracy_jump_ending_step": 200,
+    "max_validation_loss_drop": 0.6020452678203583,
+    "max_loss_drop_ending_step": 200
+  },
+  "associative_recall": {
+    "detected": true,
+    "criterion": "after the last measurement below 20% accuracy, reach 80% within 200 steps and show >=10 percentage-point gain in one interval",
+    "analysis_start_step": 275,
+    "analysis_end_step": null,
+    "transition_start_step": 325,
+    "first_step_at_80pct_accuracy": 475,
+    "transition_width_steps": 150,
+    "max_accuracy_jump": 0.146484375,
+    "max_accuracy_jump_ending_step": 450,
+    "max_validation_loss_drop": 0.4639556109905243,
+    "max_loss_drop_ending_step": 450
+  },
+  "criterion_frozen_after_calibration": true,
+  "interpretation": "These are operational abruptness diagnostics, not claims of a thermodynamic phase transition."
+}

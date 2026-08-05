@@ -1,0 +1,144 @@
+{
+  "head_identification": {
+    "induction_layer": 1,
+    "suspected_induction_heads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "control_heads": [
+      {
+        "layer": 0,
+        "head": 2
+      },
+      {
+        "layer": 0,
+        "head": 3
+      },
+      {
+        "layer": 0,
+        "head": 0
+      }
+    ],
+    "previous_token_layer": 0,
+    "previous_token_partner": 1,
+    "selection_threshold": 0.6144254624843598,
+    "max_induction_score": 0.9452699422836304,
+    "max_previous_token_score": 0.9880786538124084
+  },
+  "rows": [
+    {
+      "condition": "full_model",
+      "ablated_heads": "none",
+      "loss": 0.0011492683970573125,
+      "accuracy": 0.99981689453125,
+      "loss_increase": 0.0,
+      "accuracy_drop": 0.0,
+      "max_induction_score_after_ablation": 0.9452699422836304
+    },
+    {
+      "condition": "all_induction_heads",
+      "ablated_heads": "L1H0,L1H1,L1H2,L1H3",
+      "loss": 3.625809457153082,
+      "accuracy": 0.00091552734375,
+      "loss_increase": 3.6246601887560246,
+      "accuracy_drop": 0.9989013671875,
+      "max_induction_score_after_ablation": 0.9452699422836304
+    },
+    {
+      "condition": "matched_induction_heads",
+      "ablated_heads": "L1H0,L1H1,L1H2",
+      "loss": 1.324338048696518,
+      "accuracy": 0.6580810546875,
+      "loss_increase": 1.3231887802994606,
+      "accuracy_drop": 0.34173583984375,
+      "max_induction_score_after_ablation": 0.9452699422836304
+    },
+    {
+      "condition": "all_control_heads",
+      "ablated_heads": "L0H0,L0H2,L0H3",
+      "loss": 1.3667556587606668,
+      "accuracy": 0.66900634765625,
+      "loss_increase": 1.3656063903636095,
+      "accuracy_drop": 0.330810546875,
+      "max_induction_score_after_ablation": 0.5274730324745178
+    },
+    {
+      "condition": "induction_L1H0",
+      "ablated_heads": "L1H0",
+      "loss": 0.039631272928090766,
+      "accuracy": 0.99261474609375,
+      "loss_increase": 0.038482004531033454,
+      "accuracy_drop": 0.0072021484375,
+      "max_induction_score_after_ablation": 0.9452699422836304
+    },
+    {
+      "condition": "induction_L1H1",
+      "ablated_heads": "L1H1",
+      "loss": 0.031120854066102766,
+      "accuracy": 0.9947509765625,
+      "loss_increase": 0.029971585669045453,
+      "accuracy_drop": 0.00506591796875,
+      "max_induction_score_after_ablation": 0.9452699422836304
+    },
+    {
+      "condition": "induction_L1H2",
+      "ablated_heads": "L1H2",
+      "loss": 0.017910961803863756,
+      "accuracy": 0.996826171875,
+      "loss_increase": 0.016761693406806444,
+      "accuracy_drop": 0.00299072265625,
+      "max_induction_score_after_ablation": 0.9452699422836304
+    },
+    {
+      "condition": "induction_L1H3",
+      "ablated_heads": "L1H3",
+      "loss": 0.04967229554313235,
+      "accuracy": 0.99005126953125,
+      "loss_increase": 0.04852302714607504,
+      "accuracy_drop": 0.009765625,
+      "max_induction_score_after_ablation": 0.9452699422836304
+    },
+    {
+      "condition": "control_L0H2",
+      "ablated_heads": "L0H2",
+      "loss": 0.02519829280572594,
+      "accuracy": 0.99322509765625,
+      "loss_increase": 0.02404902440866863,
+      "accuracy_drop": 0.006591796875,
+      "max_induction_score_after_ablation": 0.931632399559021
+    },
+    {
+      "condition": "control_L0H3",
+      "ablated_heads": "L0H3",
+      "loss": 0.31869811238721013,
+      "accuracy": 0.91363525390625,
+      "loss_increase": 0.3175488439901528,
+      "accuracy_drop": 0.086181640625,
+      "max_induction_score_after_ablation": 0.7432393431663513
+    },
+    {
+      "condition": "control_L0H0",
+      "ablated_heads": "L0H0",
+      "loss": 0.3453664288390428,
+      "accuracy": 0.93927001953125,
+      "loss_increase": 0.34421716044198547,
+      "accuracy_drop": 0.060546875,
+      "max_induction_score_after_ablation": 0.8587040305137634
+    },
+    {
+      "condition": "previous_token_partner_L0H1",
+      "ablated_heads": "L0H1",
+      "loss": 2.5923388712108135,
+      "accuracy": 0.25445556640625,
+      "loss_increase": 2.591189602813756,
+      "accuracy_drop": 0.745361328125,
+      "max_induction_score_after_ablation": 0.21112947165966034
+    }
+  ],
+  "csv": "artifacts\\metrics\\two_layer_ablation.csv",
+  "plot": "artifacts\\plots\\two_layer_ablation.png",
+  "method": "Zero ablation after attention-weighted value aggregation and before the multi-head output projection; identical held-out examples are used for every condition.",
+  "evaluation_task": "randomized single-query associative recall"
+}

@@ -1,0 +1,13 @@
+.venv/
+.python/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+.runlogs/
+artifacts_calibration/
+.smoke/
+
+# Generated experiment outputs are reproducible from the documented commands.
+artifacts/checkpoints/*.pt
