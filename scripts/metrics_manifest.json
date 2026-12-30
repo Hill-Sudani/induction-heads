@@ -3,14 +3,15 @@
   "sha256": {
     "artifacts/checkpoints/one_layer.pt": "8d59aaf1539b1286c35c1d940f44b22f97282fca2cb566911191322c85b90ebe",
     "artifacts/checkpoints/two_layer.pt": "7f936a79fe8e0286deb6932d5385aa891ac6bc13118d7f760c40836d24795a7b",
-    "artifacts/metrics/architecture_comparison.json": "79e9646da8ef9c4dc52d7718c4c1b77858089e0c6c5e362c3837805c82ca706d",
-    "artifacts/metrics/one_layer_history.json": "ba6494b2892b75df2fb604cad55e5437fc52e17828b36d46487730b7208ef6ba",
-    "artifacts/metrics/one_layer_phase_change.json": "574ad8257d041ebeeb7dd80a4eca07b934de75691f5a753cde937d8fc94e2abe",
-    "artifacts/metrics/two_layer_ablation.csv": "164081800924e11d6509d7049a636c55811da9ad2f7dabb16a834adb072b6107",
-    "artifacts/metrics/two_layer_ablation.json": "540c07d3bedb30a0c45c5a5a9e511a410c2158905281fa797bfe082fb101a1d1",
-    "artifacts/metrics/two_layer_heads.json": "cc1642c4c391e574fe40afe66a178cc9c3c34e26ae850e7954e7f95318415042",
-    "artifacts/metrics/two_layer_history.json": "4b485c77ae960e924b0b06b643d556548ee758b5d6475d8a3b6989555e776417",
-    "artifacts/metrics/two_layer_ood.json": "2335f0afb2508efcd4605e3ed1ecd41e377482ca5d5ea81f764f2a5029987d68",
-    "artifacts/metrics/two_layer_phase_change.json": "d03b8cd78b7b1f06de67968feafa82ae852128f69ac4751e02040a23064edf5b"
+    "artifacts/metrics/architecture_comparison.json": "81b2ff6d40fea0369457fe5bae1077c720517928730424814a3cca316b571beb",
+    "artifacts/metrics/one_layer_history.json": "731f1fd4b34b6e638040fc2c1fd71b6e27f09cf57b2f438f1ccc4c4822de08b2",
+    "artifacts/metrics/one_layer_phase_change.json": "616eae0c395b62ab9ad5d6e98b1ff04557cacecdc40122f4a87fb03e2862eefc",
+    "artifacts/metrics/two_layer_ablation.csv": "2a19ad1a4ba40b31f465626e61b639ed9b2a05872bf5833fc471ff011544ef6b",
+    "artifacts/metrics/two_layer_ablation.json": "04496c6bd02e264b1e5db93ed5b509cb593595d207c73f97b9e004ff904596b8",
+    "artifacts/metrics/two_layer_ablation_triples.json": "12f37df3f1aebdff9feb76e8acb93d95be8929e716acb2734cf174051725264e",
+    "artifacts/metrics/two_layer_heads.json": "340d70c012e0522d9a0d24144b92dfc7faedb6e798223362508eae9bb0753601",
+    "artifacts/metrics/two_layer_history.json": "5417e97352ed92b750a21aafc9a147e6ce19709ec9404d7384b8fad1b38dd7e7",
+    "artifacts/metrics/two_layer_ood.json": "ec270874ac0a5d636dae146c6b0da4cd40c884c70da8ff2578ffb0110c8003b3",
+    "artifacts/metrics/two_layer_phase_change.json": "baac8e1d5c143c696986f6724cc6d8dba141e3f3cbdda7873e47725515a48c48"
   }
 }

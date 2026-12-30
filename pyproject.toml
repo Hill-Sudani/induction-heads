@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "induction-heads"
 version = "0.1.0"
-description = "A small, causally tested reproduction of transformer induction heads"
+description = "A small reproduction of transformer induction heads with ablation tests"
 requires-python = ">=3.10"
 dependencies = [
     "matplotlib>=3.8",

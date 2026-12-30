@@ -26,8 +26,8 @@ layer-0 head attended to the previous token with probability 0.988, while all
 four layer-1 heads attended to the correct induction source with probabilities
 between 0.872 and 0.946.
 
-The strongest causal result is not the heatmap. Zeroing all layer-1 induction
-heads reduced accuracy from 99.98% to 0.09%. Zeroing the layer-0 previous-token
+The strongest evidence is not the heatmap. Zeroing all layer-1 heads, which here
+means silencing the whole second layer, reduced accuracy from 99.98% to 0.09%. Zeroing the layer-0 previous-token
 head reduced accuracy to 25.45% and reduced the later prefix-matching score
 from 0.945 to 0.211. The one-layer model stayed at 25.62%, approximately the
 best non-compositional strategy of selecting among the four values in context.
@@ -36,9 +36,11 @@ Not every requested hypothesis was cleanly positive:
 
 - The pure task caused every layer-1 head to become induction-like, so there is
   no naturally non-induction layer-1 head. Layer-0 controls also support the
-  residual pathway. The matched control-head result is therefore mixed.
+  residual pathway. Removing three induction heads cost 34.17 points and removing
+  three control heads 33.08, so the matched comparison gives no evidence that the
+  induction heads are special.
 - OOD accuracy on 32 token IDs never used as inputs or targets was 43.75%.
-  This is far above 3.125% vocabulary chance but below the preregistered 80%
+  This is far above 3.125% vocabulary chance but below the declared 80%
   positive-generalization threshold. The project does not claim robust
   unseen-token algorithmic generalization.
 
@@ -409,6 +411,10 @@ step 475, while the best content-based induction score rose from 0.290 to
 The one-layer model never reached 80% in either stage. Its final associative
 accuracy was 25.71%.
 
+The two-layer model does not keep the warmup skill. Its accuracy on exact repeated
+sequences was 85.6% at the end of the warmup (step 250), fell to 19.8% at step 300 when
+the task changed, and recovered only to 47.2% by step 700.
+
 The training plot is:
 
 ![Two-layer training dynamics](artifacts/plots/two_layer_training.png)
@@ -508,12 +514,25 @@ removed?" It does not ask what a retrained network could compensate for.
 | Control L0H0 | L0H0 | 93.93% | 0.3454 | 6.05 points |
 | Previous-token partner | L0H1 | **25.45%** | 2.5923 | **74.54 points** |
 
-### 11.3 What this does and does not prove
+The two sets of three heads were picked by a rule (the first three suspected heads, the
+three least specialized others). All eight possible sets, on the same examples, from
+`scripts/all_triples.py`:
+
+| Heads removed | Accuracy | Heads removed | Accuracy |
+|---|---:|---|---:|
+| L1H0,H1,H2 | 65.81% | L0H0,H1,H2 | 13.43% |
+| L1H0,H1,H3 | 63.64% | L0H0,H1,H3 | 13.60% |
+| L1H0,H2,H3 | 78.57% | L0H0,H2,H3 | 66.90% |
+| L1H1,H2,H3 | 73.13% | L0H1,H2,H3 | 24.96% |
+
+### 11.3 What this does and does not show
 
 Strong conclusions:
 
-- The combined layer-1 induction output is functionally necessary for this
-  trained model.
+- The second layer is necessary for this trained model. With it silenced, the model
+  answers with the query token itself in 97.4% of cases, hence an accuracy below
+  chance. Because every layer-1 head is an induction head, this says nothing about
+  which heads in the layer matter.
 - The `L0H1` previous-token write is necessary for most of the behavior.
 - Removing `L0H1` destroys the later content-matching attention pattern, which
   supports the proposed cross-layer pathway.
@@ -526,8 +545,11 @@ Mixed conclusion:
   one induction head.
 - Therefore this run does **not** support the stronger statement "only the
   visually identified heads matter and arbitrary other heads do not." It
-  supports necessity of the full induction set and its previous-token partner
+  supports necessity of the second layer and of the previous-token head
   inside a broader distributed residual computation.
+- The controls are imperfect. They sit in layer 0, upstream of the induction heads, so
+  removing them can also hurt by disturbing the induction heads' input: the best
+  induction score falls from 0.945 to 0.527.
 
 This is precisely why control ablations matter. Without them, the same numbers
 could have been described much too confidently.
@@ -884,8 +906,9 @@ individual ablations reveal how distributed that function is.
 
 Not cleanly. Three induction heads and three layer-0 controls caused similar
 accuracy drops, and two individual controls hurt more than any single
-induction head. The supported claim is set-level necessity plus a strong
-previous-token pathway, not that every non-induction head is irrelevant.
+induction head. The supported claim is that the second layer and the
+previous-token head are necessary. The experiment gives no evidence that the
+induction heads matter more than the control heads.
 
 ### 12. What was the phase change?
 
@@ -988,10 +1011,11 @@ of rigorous experimental work.
 ### 25. What is the strongest claim you can make?
 
 A tiny two-layer attention-only transformer trained from scratch learned a
-canonical previous-token/K-composition/induction circuit that was causally
-necessary for near-perfect synthetic associative recall. An otherwise
-identical one-layer model could not learn the behavior. Random-head
-specificity was distributed and unseen-token generalization was partial, so I
+previous-token head and second-layer heads that attend to the right source, and
+solved synthetic associative recall almost perfectly. Removing the previous-token
+head broke both the attention pattern and the accuracy, as the induction circuit
+predicts. An otherwise identical one-layer model could not learn the behavior.
+Removing three induction heads hurt no more than removing three control heads, and unseen-token generalization was partial, so I
 would not claim a complete replica of Anthropic's full methodology or a fully
 general algorithm.
 
